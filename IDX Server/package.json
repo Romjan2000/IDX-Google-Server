@@ -1,0 +1,18 @@
+{
+  "name": "minecraft-autosave-bot",
+  "version": "1.0.0",
+  "description": "An automated script for backing up a Minecraft server via RCON and uploading to Google Drive",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "restore": "node download.js",
+    "auto-restore": "node auto-restore.js"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "archiver": "^7.0.1",
+    "dotenv": "^16.4.5",
+    "googleapis": "^144.0.0",
+    "rcon-client": "^4.2.5"
+  }
+}

@@ -1,0 +1,72 @@
+# =========================================
+# MINECRAFT AUTOMATION - COMMAND CHEAT SHEET
+# =========================================
+
+# --- 1. STARTING THE SERVER ---
+
+bash start.sh
+# Starts everything at once: The Minecraft Server, the Google Drive Auto-Save/Backup Bot, Playit.gg (for your IP), and the 24/7 Uptime Monitor.
+
+npm start
+# ONLY starts the Auto-Save & Backup Bot. Use this if you are running your server jar file manually in another tab.
+
+
+# --- 2. RESTORING A BACKUP ---
+
+npm run restore
+# Launches the interactive restore script.
+# It will connect to Google Drive, show your 5 most recent full-server backups, and ask which one you want to restore.
+# WARNING: This will overwrite your current server setup with the backup!
+
+
+# --- 3. INSTALLING / UPDATING DEPENDENCIES ---
+
+npm install
+# Installs all required Node.js libraries for the bot to run (googleapis, adm-zip, rcon-client, archiver, dotenv).
+# Run this whenever you move the server to a new CodeSandbox workspace.
+
+
+# --- 4. SERVER MIGRATION (Moving to a new CodeSandbox) ---
+
+# Step A: In your NEW CodeSandbox, clone this repository or upload the backup zip.
+# Step B: If you uploaded the zip, extract it into a folder named "mc".
+# Step C: Open a terminal, type:
+    cd mc
+# Step D: Install dependencies:
+    npm install
+# Step E: Start the server:
+    bash start.sh
+# (Because the backup zip includes your playit.toml, your public join IP will remain exactly the same!)
+
+
+# --- 5. USEFUL MINECRAFT SERVER COMMANDS --- 
+# (Type these into the terminal where the Minecraft Server is running)
+
+stop
+# Safely shuts down the Minecraft server.
+
+save-all
+# Forces the game to save the world to the local disk immediately.
+
+save-off
+# Disables auto-saving (useful to run before a manual backup).
+
+save-on
+# Re-enables auto-saving.
+
+op <playername>
+# Gives a player server operator (admin) permissions.
+
+deop <playername>
+# Removes operator permissions from a player.
+
+whitelist add <playername>
+# Adds a player to the server whitelist.
+
+
+# --- 6. DOWNLOADING FILES FROM GOOGLE DRIVE ---
+
+gdown <FILE_ID>
+# Downloads a file directly from Google Drive using its unique ID.
+# To get the ID: Right-click the file in Google Drive -> Share -> Copy link.
+# The ID is the long string of letters and numbers between "/d/" and "/view".
